@@ -1,3 +1,14 @@
+/**
+ * BYTE-IDENTICAL SHARED MODULE: this file lives in two packages —
+ *   - ajentify-voice          `packages/voice/src/lib/JSONRPCPeer.ts` (@ajentify/voice)
+ *   - ajentify-chat           `packages/chat/src/lib/JSONRPCPeer.ts`  (@ajentify/chat)
+ * It is part of the realtime client core (`stores/realtimeStore.ts`, `lib/JSONRPCPeer.ts`,
+ * `lib/uid.ts`). Edit it in ajentify-voice first, then copy it verbatim into ajentify-chat; a
+ * literal `diff` must be empty (ajentify-chat checks that in
+ * `packages/chat/src/lib/sharedRealtimeCore.test.ts`). Package-specific wiring stays outside
+ * these files: the provider and hooks in @ajentify/voice; the message list, token minting and
+ * tool dispatch in @ajentify/chat.
+ */
 import { uuidv4 } from './uid';
 
 interface JSONRPCResponse {
