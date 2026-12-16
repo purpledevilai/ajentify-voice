@@ -1,3 +1,17 @@
+/**
+ * BYTE-IDENTICAL SHARED MODULE: this file lives in two packages —
+ *   - ajentify-voice          `packages/voice/src/stores/realtimeStore.ts` (@ajentify/voice)
+ *   - ajentify-chat           `packages/chat/src/stores/realtimeStore.ts`  (@ajentify/chat)
+ * It is part of the realtime client core (`stores/realtimeStore.ts`, `lib/JSONRPCPeer.ts`,
+ * `lib/uid.ts`). Edit it in ajentify-voice first, then copy it verbatim into ajentify-chat; a
+ * literal `diff` must be empty (ajentify-chat checks that in
+ * `packages/chat/src/lib/sharedRealtimeCore.test.ts`). Package-specific wiring stays outside
+ * these files: the provider and hooks in @ajentify/voice; the message list, token minting and
+ * tool dispatch in @ajentify/chat.
+ *
+ * The `/ws-realtime` protocol it speaks (method and event names) is owned by ajentify-connect
+ * (`src/docs/REALTIME.md`); change it there first, then here, then copy.
+ */
 import { createStore, type StoreApi } from 'zustand/vanilla';
 import { JSONRPCPeer, type JSONRPCHandler } from '../lib/JSONRPCPeer';
 import type { ClientSideToolCall } from '../types';
